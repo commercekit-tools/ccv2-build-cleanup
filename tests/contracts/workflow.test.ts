@@ -4,6 +4,31 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { parse } from "yaml";
 import { it, expect } from "vitest";
+it("keeps development on Node 26 and real bundled compatibility on Node 24", async () => {
+  const version = (await readFile(".node-version", "utf8")).trim();
+  expect(version).toMatch(/^26\.\d+\.\d+$/);
+  const pkg = JSON.parse(await readFile("package.json", "utf8"));
+  expect(pkg.engines.node).toBe(`>=24.0.0 <25.0.0 || >=${version} <27.0.0`);
+  const workflow = parse(
+    await readFile(".github/workflows/validate.yml", "utf8"),
+  );
+  const steps = workflow.jobs.validate.steps;
+  expect(
+    steps.some(
+      (step: { run?: string }) =>
+        step.run === "npm install --global corepack@0.36.0",
+    ),
+  ).toBe(true);
+  const compatibility = steps.findIndex(
+    (step: { name?: string }) =>
+      step.name === "Verify actual bundled Sandbox scenarios on Node 24",
+  );
+  expect(compatibility).toBeGreaterThan(0);
+  expect(steps[compatibility - 1].with["node-version"]).toBe("24.21.0");
+  expect(steps[compatibility].run).toContain("tests/e2e/local-sandbox.test.ts");
+  const action = parse(await readFile("action.yml", "utf8"));
+  expect(action.runs.using).toBe("node24");
+});
 it("executes the actual consumer enablement guard with strict case and input handling", async () => {
   const workflow = parse(
     await readFile("examples/scheduled-cleanup.yml", "utf8"),

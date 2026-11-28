@@ -24,7 +24,9 @@ validation executes the local Workers runtime only.
 
 ## Run locally
 
-Use Node 24 and each repository's declared pnpm version. In a separate sandbox
+Use Node 26 for Cleanup development and the full quality gate. The historical
+pinned Sandbox fixture requires Node 24 for its own installation. Use each
+repository's declared pnpm version. In a separate sandbox
 checkout, select the pinned source and install its own frozen dependencies:
 
 ```sh
@@ -40,6 +42,16 @@ pnpm install --frozen-lockfile
 pnpm bundle
 CLEANUP_SANDBOX_PATH=/path/to/isolated/sandbox pnpm test:coverage
 ```
+
+After the full Node 26 gate, select Node 24 and run the existing bundled
+compatibility scenarios without repeating the complete coverage suite:
+
+```sh
+CLEANUP_SANDBOX_PATH=/path/to/isolated/sandbox pnpm exec vitest run tests/e2e/local-sandbox.test.ts
+```
+
+CI performs both gates in its existing Linux job; no extra platform matrix or
+remote Sandbox run is introduced.
 
 `tests/e2e/local-sandbox.test.ts` invokes `scripts/sandbox/local-e2e.mjs` when the
 explicit checkout path is supplied. The script starts the pinned sandbox using

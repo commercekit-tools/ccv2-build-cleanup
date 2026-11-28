@@ -1,6 +1,9 @@
 # Contributing
 
-Use Node 24.21.0 and pnpm 12.6.0. Work on feature branches. MIT licensing and
+Use Node 26.13.1 and pnpm 12.6.0 for development and builds. Install Corepack
+explicitly with `npm install --global corepack@0.36.0`, then `corepack enable`.
+The Action still executes on Node 24; CI retains a focused bundled local
+Sandbox rerun on Node 24 after the complete Node 26 quality gate. Work on feature branches. MIT licensing and
 CommerceKit ownership follow the existing action repositories.
 
 Configure GitHub Packages authentication in your user-level configuration using

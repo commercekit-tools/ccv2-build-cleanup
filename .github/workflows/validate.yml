@@ -26,6 +26,7 @@ jobs:
           node-version-file: .node-version
           registry-url: https://npm.pkg.github.com
           scope: "@commercekit-tools"
+      - run: npm install --global corepack@0.36.0
       - run: corepack enable
       - run: pnpm install --frozen-lockfile
         env:
@@ -36,9 +37,17 @@ jobs:
           ref: 4af998a4783ffa54dd5d7835bfc0dcc4dd382e14
           path: .integration/sandbox
           persist-credentials: false
+      - name: Select pinned fixture's Node 24 runtime
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24.21.0
       - name: Install existing local sandbox dependencies
         working-directory: .integration/sandbox
-        run: pnpm install --frozen-lockfile
+        run: corepack pnpm install --frozen-lockfile
+      - name: Restore Node 26 development runtime
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .node-version
       - run: pnpm format:check
       - run: pnpm lint
       - run: pnpm typecheck
@@ -57,6 +66,14 @@ jobs:
       - run: pnpm audit
       - name: Build bundle
         run: pnpm bundle
+      - name: Select Node 24 Action compatibility runtime
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24.21.0
+      - name: Verify actual bundled Sandbox scenarios on Node 24
+        run: corepack pnpm exec vitest run tests/e2e/local-sandbox.test.ts
+        env:
+          CLEANUP_SANDBOX_PATH: ${{ github.workspace }}/.integration/sandbox
       - name: Verify actual local action on invalid input without secrets
         uses: ./
         id: local-action

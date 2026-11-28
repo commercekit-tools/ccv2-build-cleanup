@@ -8,8 +8,8 @@
 > protections remain unchanged.
 
 Unreleased TypeScript GitHub Action for planning safe SAP Commerce Cloud build
-retention. It runs once; GitHub Actions owns the schedule. Node 24 and all runtime
-dependencies are bundled in `dist/index.js`.
+retention. It runs once; GitHub Actions owns the schedule. GitHub supplies the
+Node 24 runtime; JavaScript runtime dependencies are bundled in `dist/index.js`.
 
 **Dry-run is the default. Real SAP apply is currently blocked:** supported SAP
 responses do not prove the documented four-hour last-modification condition.

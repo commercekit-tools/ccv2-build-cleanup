@@ -129,9 +129,10 @@ at immutable cleanup commit
 [`fb566f6d2268f663a0ea8e0f43890ea5eb818e33`](https://github.com/commercekit-tools/ccv2-build-cleanup/tree/fb566f6d2268f663a0ea8e0f43890ea5eb818e33)
 ([instructions](https://github.com/commercekit-tools/ccv2-build-cleanup/blob/fb566f6d2268f663a0ea8e0f43890ea5eb818e33/docs/notification-context.md),
 [script](https://github.com/commercekit-tools/ccv2-build-cleanup/blob/fb566f6d2268f663a0ea8e0f43890ea5eb818e33/integration/validate-notification-candidate.mjs)).
-The script was retired from the current build path after publication. Normal
-development uses Node 24.21.0/pnpm 12.6.0, a frozen registry install, the normal
-test suite and the pinned local Sandbox; no action-kit source checkout or
+The reproduction script was retired after the historical validation recorded
+above. Current development prerequisites and setup are maintained in
+[CONTRIBUTING.md](../CONTRIBUTING.md). Normal validation uses the frozen registry
+installation and pinned local Sandbox; no action-kit source checkout or
 candidate package preparation is needed.
 
 ## Remaining gates
